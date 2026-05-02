@@ -1,0 +1,137 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: #f8b4b4;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🎉 Confetti */
+.confetti-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0.9;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-10vh);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* 🎂 Cake */
+.cake {
+  position: relative;
+  width: 120px;
+  height: 150px;
+}
+
+.layer {
+  position: absolute;
+  width: 120px;
+  height: 30px;
+  border-radius: 10px;
+  left: 0;
+  transform: translateY(-200px);
+}
+
+.bottom {
+  bottom: 0;
+  background: #d2691e;
+  animation: drop 1s forwards;
+}
+
+.middle {
+  bottom: 30px;
+  background: #fff;
+  animation: drop 1s forwards;
+  animation-delay: 0.5s;
+}
+
+.top {
+  bottom: 60px;
+  background: #ff69b4;
+  animation: drop 1s forwards;
+  animation-delay: 1s;
+}
+
+@keyframes drop {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Candle */
+.candle {
+  position: absolute;
+  width: 8px;
+  height: 25px;
+  background: white;
+  top: 20px;
+  left: 56px;
+  opacity: 0;
+  animation: show 1s forwards;
+  animation-delay: 1.5s;
+}
+
+/* Flame */
+.flame {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  top: 10px;
+  left: 55px;
+  opacity: 0;
+  animation: flicker 0.3s infinite alternate, show 1s forwards;
+  animation-delay: 2s;
+}
+
+@keyframes flicker {
+  from { transform: scale(1); }
+  to { transform: scale(1.3); }
+}
+
+/* Text */
+h1 {
+  margin-top: 20px;
+  color: #c2185b;
+  font-size: 2.5em;
+  opacity: 0;
+  animation: show 1s forwards;
+  animation-delay: 2.5s;
+}
+
+/* Show animation */
+@keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+
+.confetti {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+  animation: fall linear infinite;
+}
